@@ -7,7 +7,7 @@
 
 ## 一、项目当前进度
 
-**整体状态**：🟡 第三阶段进行中
+**整体状态**：🟢 基本完成，进入收尾阶段
 
 | 任务 | 状态 | 备注 |
 |------|------|------|
@@ -16,12 +16,12 @@
 | 种子数据 | ✅ 已完成 | `src/data/seed.ts`（4分类+8文章，覆盖全部分类） |
 | Zustand Store | ✅ 已完成 | articleStore + categoryStore + toastStore |
 | Layout + Sidebar | ✅ 已完成 | 含可折叠侧边栏 + NavLink 高亮 |
-| Dashboard 页面 | ⬜ 待开始 | 当前为占位页面 |
+| Dashboard 页面 | ✅ 已完成 | 统计卡片 + 最近文章 + 分类分布条形图 |
 | 文章列表页 | ✅ 已完成 | 表格 + 搜索 + 筛选 + 分页 + 批量删除 |
 | 文章表单页 | ✅ 已完成 | TipTap 富文本编辑器 + 表单校验 + 新建/编辑双模式 |
 | 文章预览页 | ✅ 已完成 | 只读渲染：封面图 + 标题 + 元数据 + 摘要 + 正文 |
 | 分类管理页 | ✅ 已完成 | 表格 + 新建/编辑 Modal + 删除（含关联文章提示） |
-| 通用组件 | 🟡 部分完成 | Toast、ConfirmDialog、EmptyState、Modal 已完成；StatCard 待开始 |
+| 通用组件 | ✅ 已完成 | Toast、ConfirmDialog、EmptyState、Modal、StatCard |
 | 整体打磨 | ⬜ 待开始 | |
 
 ---
@@ -54,7 +54,7 @@
 
 ### 第四阶段：其余页面
 
-- [ ] 4.1 Dashboard 页面：StatCard + 最近文章 + 分类分布
+- [x] 4.1 Dashboard 页面：StatCard + 最近文章 + 分类分布
 - [x] 4.2 分类管理页：表格 + Modal 表单 + 删除
 
 ### 第五阶段：收尾
@@ -76,6 +76,7 @@
 | 2026-06-30 | 创建 Modal 通用组件（ESC 关闭、背景遮罩、body 滚动锁定）；完成 CategoryList 分类管理页（表格展示：名称/描述/关联文章数/创建时间/操作；新建/编辑 Modal 表单含名称必填校验；删除 ConfirmDialog 含关联文章数警告；空状态 EmptyState；Toast 操作反馈） | tsc 零错误，vite build 构建成功 |
 | 2026-06-30 | 完成 ArticleForm 文章表单页：TipTap 富文本编辑器集成（工具栏：加粗/斜体/H2/H3/引用/无序列表/有序列表/链接）；左右双栏布局（主内容区 + 侧边元数据）；新建/编辑双模式（通过 /articles/new 和 /articles/:id 路由区分）；表单校验（标题/分类/正文必填）；封面图 URL 预览；保存后跳转回文章列表 | tsc 零错误，vite build 构建成功 |
 | 2026-06-30 | 完成 ArticlePreview 文章预览页：封面大图展示、标题渲染、分类/状态标签/创建时间等元数据展示、摘要引文区、正文富文本渲染（prose 排版 + dangerouslySetInnerHTML）、文章不存在时自动跳转列表页、编辑文章快捷入口 | tsc 零错误，vite build 构建成功 |
+| 2026-06-30 | 完成 Dashboard 仪表盘页面：StatCard 通用组件（文章总数/已发布/草稿/分类数 4 卡片）、最近发布文章列表（前 5 条，按时间倒序，含分类/状态/日期）、分类分布条形图（纯 CSS 实现，按文章数排序），整体采用网格响应式布局 | tsc 零错误，vite build 构建成功 |
 
 ---
 
