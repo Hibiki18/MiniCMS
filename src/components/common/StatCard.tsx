@@ -9,7 +9,7 @@ interface StatCardProps {
 
 export default function StatCard({ title, value, icon: Icon, accent }: StatCardProps) {
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-6 flex items-center gap-4">
+    <div className="bg-white rounded-xl border border-gray-200 p-6 flex items-center gap-4 hover:shadow-md hover:border-gray-300 transition-all">
       <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${accent}`}>
         <Icon size={24} className="text-white" />
       </div>

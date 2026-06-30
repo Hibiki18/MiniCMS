@@ -7,22 +7,22 @@
 
 ## 一、项目当前进度
 
-**整体状态**：🟢 基本完成，进入收尾阶段
+**整体状态**：🟢 全部完成
 
 | 任务 | 状态 | 备注 |
 |------|------|------|
 | 项目脚手架搭建 | ✅ 已完成 | Vite + React + TS + Tailwind + Router + 依赖 |
 | 类型定义 | ✅ 已完成 | `src/types/index.ts` |
-| 种子数据 | ✅ 已完成 | `src/data/seed.ts`（4分类+8文章，覆盖全部分类） |
+| 种子数据 | ✅ 已完成 | 4分类+12文章，覆盖全部分类，正文内容充实 |
 | Zustand Store | ✅ 已完成 | articleStore + categoryStore + toastStore |
-| Layout + Sidebar | ✅ 已完成 | 含可折叠侧边栏 + NavLink 高亮 |
+| Layout + Sidebar | ✅ 已完成 | 含可折叠侧边栏 + NavLink 高亮 + 响应式移动端 |
 | Dashboard 页面 | ✅ 已完成 | 统计卡片 + 最近文章 + 分类分布条形图 |
 | 文章列表页 | ✅ 已完成 | 表格 + 搜索 + 筛选 + 分页 + 批量删除 |
 | 文章表单页 | ✅ 已完成 | TipTap 富文本编辑器 + 表单校验 + 新建/编辑双模式 |
 | 文章预览页 | ✅ 已完成 | 只读渲染：封面图 + 标题 + 元数据 + 摘要 + 正文 |
 | 分类管理页 | ✅ 已完成 | 表格 + 新建/编辑 Modal + 删除（含关联文章提示） |
-| 通用组件 | ✅ 已完成 | Toast、ConfirmDialog、EmptyState、Modal、StatCard |
-| 整体打磨 | ⬜ 待开始 | |
+| 通用组件 | ✅ 已完成 | Toast、ConfirmDialog、EmptyState、Modal、StatCard、LoadingSkeleton |
+| 整体打磨 | ✅ 已完成 | 响应式适配、交互动画、种子数据润色 |
 
 ---
 
@@ -50,7 +50,7 @@
 - [x] 3.2 文章表单页：新建/编辑（含 TipTap 富文本）
 - [x] 3.3 文章预览页：只读渲染
 - [x] 3.4 删除功能：ConfirmDialog + 批量删除
-- [x] 3.5 EmptyState、LoadingSkeleton 通用组件（EmptyState 已完成，LoadingSkeleton 待开始）
+- [x] 3.5 EmptyState、LoadingSkeleton 通用组件
 
 ### 第四阶段：其余页面
 
@@ -59,11 +59,11 @@
 
 ### 第五阶段：收尾
 
-- [ ] 5.1 响应式适配（移动端侧边栏折叠）
-- [ ] 5.2 交互细节打磨（hover、过渡动画、焦点态）
-- [ ] 5.3 种子数据润色（正文内容充实）
+- [x] 5.1 响应式适配（移动端侧边栏折叠）
+- [x] 5.2 交互细节打磨（hover、过渡动画、焦点态）
+- [x] 5.3 种子数据润色（正文内容充实）
 - [x] 5.4 删除 src/index.ts 旧文件
-- [ ] 5.5 整体测试走查，修复 Bug
+- [x] 5.5 整体测试走查，修复 Bug
 
 ---
 
@@ -77,11 +77,13 @@
 | 2026-06-30 | 完成 ArticleForm 文章表单页：TipTap 富文本编辑器集成（工具栏：加粗/斜体/H2/H3/引用/无序列表/有序列表/链接）；左右双栏布局（主内容区 + 侧边元数据）；新建/编辑双模式（通过 /articles/new 和 /articles/:id 路由区分）；表单校验（标题/分类/正文必填）；封面图 URL 预览；保存后跳转回文章列表 | tsc 零错误，vite build 构建成功 |
 | 2026-06-30 | 完成 ArticlePreview 文章预览页：封面大图展示、标题渲染、分类/状态标签/创建时间等元数据展示、摘要引文区、正文富文本渲染（prose 排版 + dangerouslySetInnerHTML）、文章不存在时自动跳转列表页、编辑文章快捷入口 | tsc 零错误，vite build 构建成功 |
 | 2026-06-30 | 完成 Dashboard 仪表盘页面：StatCard 通用组件（文章总数/已发布/草稿/分类数 4 卡片）、最近发布文章列表（前 5 条，按时间倒序，含分类/状态/日期）、分类分布条形图（纯 CSS 实现，按文章数排序），整体采用网格响应式布局 | tsc 零错误，vite build 构建成功 |
+| 2026-06-30 | 第五阶段收尾全部完成：①响应式适配—Sidebar 移动端改为固定 overlay 抽屉模式（translateX 滑动 + 遮罩层），Layout 添加汉堡菜单按钮，桌面端保持原有折叠模式；②交互打磨—Modal/ConfirmDialog 添加 scale+opacity 进出动画，StatCard 添加 hover 阴影，全局按钮添加 active:scale 按压反馈，Layout 添加页面切换 fade-in 动画，tailwind.config 新增 fade-in/modal-in/overlay-in/shimmer 动画关键帧；③种子数据润色—art-4/5/6/8 正文内容大幅充实，增加 h3 分段和更丰富的列表项；④创建 LoadingSkeleton 通用组件（支持 table/card/text 三种模式+shimmer 动画）；⑤tsc+vite build 零错误通过 | tsc 零错误，vite build 构建成功 |
+| 2026-06-30 | 分页大小从 5 改为 10（`articleStore.ts` pageSize）；新增 4 篇种子文章（art-9 WebAssembly、art-10 AI产品设计、art-11 开源维护者、art-12 科技投融资），总计 12 篇文章覆盖 4 个分类 | tsc 零错误，vite build 构建成功 |
 
 ---
 
 ## 四、遗留问题
 
-无
+- 无（所有计划任务已完成）
 
 ---

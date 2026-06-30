@@ -21,7 +21,7 @@ const defaultFilter: ArticleFilter = {
   status: 'all',
   categoryId: '',
   page: 1,
-  pageSize: 5,
+  pageSize: 10,
 }
 
 export const useArticleStore = create<ArticleState>()(

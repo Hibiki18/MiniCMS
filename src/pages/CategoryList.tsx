@@ -96,7 +96,7 @@ export default function CategoryList() {
         <h1 className="text-2xl font-bold text-gray-900">分类管理</h1>
         <button
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 active:scale-[0.97] transition-all"
         >
           <Plus size={18} />
           新建分类
@@ -111,7 +111,7 @@ export default function CategoryList() {
           action={
             <button
               onClick={openCreateModal}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 active:scale-[0.97] transition-all"
             >
               <Plus size={16} />
               新建分类

@@ -1,5 +1,5 @@
 import { X } from 'lucide-react'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 interface ModalProps {
   open: boolean
@@ -9,28 +9,46 @@ interface ModalProps {
 }
 
 export default function Modal({ open, title, children, onClose }: ModalProps) {
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    if (open) {
+      setVisible(true)
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+      const timer = setTimeout(() => setVisible(false), 200)
+      return () => clearTimeout(timer)
+    }
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
+
   useEffect(() => {
     if (!open) return
-
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
     }
-
     document.addEventListener('keydown', handleEscape)
-    document.body.style.overflow = 'hidden'
-
-    return () => {
-      document.removeEventListener('keydown', handleEscape)
-      document.body.style.overflow = ''
-    }
+    return () => document.removeEventListener('keydown', handleEscape)
   }, [open, onClose])
 
-  if (!open) return null
+  if (!open && !visible) return null
 
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center">
-      <div className="fixed inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative bg-white rounded-xl shadow-xl max-w-lg w-full mx-4 p-6">
+      <div
+        className={`fixed inset-0 bg-black/40 transition-opacity duration-200 ${
+          open ? 'opacity-100' : 'opacity-0'
+        }`}
+        onClick={onClose}
+      />
+      <div
+        className={`relative bg-white rounded-xl shadow-xl max-w-lg w-full mx-4 p-6 transition-all duration-200 ${
+          open ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+        }`}
+      >
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
           <button
