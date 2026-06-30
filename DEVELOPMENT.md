@@ -7,21 +7,21 @@
 
 ## 一、项目当前进度
 
-**整体状态**：🟡 第二阶段进行中
+**整体状态**：🟡 第三阶段进行中
 
 | 任务 | 状态 | 备注 |
 |------|------|------|
 | 项目脚手架搭建 | ✅ 已完成 | Vite + React + TS + Tailwind + Router + 依赖 |
 | 类型定义 | ✅ 已完成 | `src/types/index.ts` |
-| 种子数据 | ✅ 已完成 | `src/data/seed.ts`（4分类+6文章） |
-| Zustand Store | ⬜ 待开始 | |
+| 种子数据 | ✅ 已完成 | `src/data/seed.ts`（4分类+8文章，覆盖全部分类） |
+| Zustand Store | ✅ 已完成 | articleStore + categoryStore + toastStore |
 | Layout + Sidebar | ✅ 已完成 | 含可折叠侧边栏 + NavLink 高亮 |
 | Dashboard 页面 | ⬜ 待开始 | 当前为占位页面 |
-| 文章列表页 | ⬜ 待开始 | 当前为占位页面 |
+| 文章列表页 | ✅ 已完成 | 表格 + 搜索 + 筛选 + 分页 + 批量删除 |
 | 文章表单页 | ⬜ 待开始 | 当前为占位页面 |
 | 文章预览页 | ⬜ 待开始 | 当前为占位页面 |
 | 分类管理页 | ⬜ 待开始 | 当前为占位页面 |
-| 通用组件 | ⬜ 待开始 | |
+| 通用组件 | 🟡 部分完成 | Toast、ConfirmDialog、EmptyState 已完成；Modal、StatCard 待开始 |
 | 整体打磨 | ⬜ 待开始 | |
 
 ---
@@ -38,19 +38,19 @@
 
 ### 第二阶段：状态与布局
 
-- [ ] 2.1 实现 `articleStore`（含 persist + CRUD + 筛选）
-- [ ] 2.2 实现 `categoryStore`（含 persist + CRUD）
+- [x] 2.1 实现 `articleStore`（含 persist + CRUD + 筛选）
+- [x] 2.2 实现 `categoryStore`（含 persist + CRUD）
 - [x] 2.3 搭建 `Layout` + `Sidebar` 组件
 - [x] 2.4 搭建 `App.tsx` 路由骨架（占位页面）
-- [ ] 2.5 实现 Toast 通用组件
+- [x] 2.5 实现 Toast 通用组件
 
 ### 第三阶段：文章管理（核心闭环）
 
-- [ ] 3.1 文章列表页：表格 + 搜索 + 筛选 + 分页
+- [x] 3.1 文章列表页：表格 + 搜索 + 筛选 + 分页
 - [ ] 3.2 文章表单页：新建/编辑（含 TipTap 富文本）
 - [ ] 3.3 文章预览页：只读渲染
-- [ ] 3.4 删除功能：ConfirmDialog + 批量删除
-- [ ] 3.5 EmptyState、LoadingSkeleton 通用组件
+- [x] 3.4 删除功能：ConfirmDialog + 批量删除
+- [x] 3.5 EmptyState、LoadingSkeleton 通用组件（EmptyState 已完成，LoadingSkeleton 待开始）
 
 ### 第四阶段：其余页面
 
@@ -72,6 +72,8 @@
 | 日期 | 完成内容 | 备注 |
 |------|----------|------|
 | 2026-06-30 | 第一阶段基础设施全部完成：Vite + React + TS 脚手架搭建、Tailwind CSS 配置、全部依赖安装、类型定义（`src/types/index.ts`）、种子数据（`src/data/seed.ts`）；部分第二阶段：Layout + Sidebar 组件（含可折叠 + NavLink 高亮）、App.tsx 路由骨架（6条路由 + 占位页面） | tsc 零错误，vite build 构建成功 |
+| 2026-06-30 | 创建三个 Zustand Store（articleStore/categoryStore/toastStore 含 persist）；实现 Toast 通知组件（3秒自动消失）；实现 ConfirmDialog 删除确认组件；实现 EmptyState 空状态组件；实现 ArticleTable 文章表格组件（复选框/状态标签/操作按钮）；完成 ArticleList 文章列表页（搜索+状态筛选+分类筛选+分页+批量删除+单个删除）；App.tsx 集成 Toast 容器 | tsc 零错误，vite build 构建成功 |
+| 2026-06-30 | 种子数据扩充至 8 篇（覆盖全部 4 个分类，5已发布+3草稿）；修复 localStorage 与 Zustand persist 初始化竞态 Bug（种子数据被 persist 空数组覆盖导致列表为空），改为 store 初始值直接使用 seed data | tsc 零错误，vite build 构建成功 |
 
 ---
 

@@ -94,13 +94,26 @@ export const seedArticles: Article[] = [
     createdAt: '2026-06-01T10:00:00.000Z',
     updatedAt: '2026-06-10T16:00:00.000Z',
   },
+  {
+    id: 'art-7',
+    title: 'Apple Vision Pro 发布一年后的开发者生态观察',
+    content: '<h2>空间计算的第一年</h2><p>Apple Vision Pro 发布已满一年，<strong>空间计算生态</strong>的发展速度超出了许多人的预期。开发者社区围绕 visionOS 构建了丰富的应用矩阵。</p><h3>生态现状</h3><ol><li><strong>开发工具链成熟</strong>：Xcode 对 visionOS 的支持已相当完善，SwiftUI 与 RealityKit 的组合成为主流方案</li><li><strong>企业应用涌现</strong>：从建筑设计可视化到医疗教育培训，空间计算在 B 端找到了切实的落地场景</li><li><strong>游戏内容增长</strong>：沉浸式体验游戏数量持续增加，Unity 和 Unreal 引擎均已深度适配</li></ol><p>尽管消费端普及仍需时日，但空间计算作为下一代计算平台的潜力已不容忽视。</p>',
+    summary: 'Apple Vision Pro 发布满一年，从开发工具链、企业应用到游戏生态，回顾空间计算开发者生态的发展现状。',
+    coverUrl: 'https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?w=800&h=400&fit=crop',
+    categoryId: 'cat-4',
+    status: 'published',
+    createdAt: '2026-06-15T09:00:00.000Z',
+    updatedAt: '2026-06-20T11:30:00.000Z',
+  },
+  {
+    id: 'art-8',
+    title: '如何建立健康的技术复盘文化',
+    content: '<h2>从故障中学到什么？</h2><p>每个技术团队都会遇到线上故障，区别在于<strong>如何对待和复盘</strong>这些故障。健康的复盘文化应当聚焦于系统改进而非追责。</p><h3>好的复盘应该包含</h3><ul><li><strong>时间线还原</strong>：精确记录事件的全过程，从发现到恢复的每一步</li><li><strong>根因分析</strong>：不止于表面的技术原因，还要追问流程和机制层面的问题</li><li><strong>可执行的行动项</strong>：每个改进项都要有明确的负责人和截止日期，避免"后续会改进"的模糊承诺</li><li><strong>知识沉淀</strong>：将复盘结论写入团队 Wiki，让每一次故障都成为团队资产而非重复的教训</li></ul><p>建立信任是前提——只有当工程师不惧怕"背锅"，复盘的真正价值才能显现。</p>',
+    summary: '线上故障不可怕，可怕的是浪费每一次学习机会。本文探讨如何建立不追责、重改进的技术复盘文化。',
+    coverUrl: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=400&fit=crop',
+    categoryId: 'cat-3',
+    status: 'draft',
+    createdAt: '2026-06-22T15:00:00.000Z',
+    updatedAt: '2026-06-22T15:00:00.000Z',
+  },
 ];
-
-export function initializeSeedData(): void {
-  if (!localStorage.getItem('minicms-categories')) {
-    localStorage.setItem('minicms-categories', JSON.stringify(seedCategories));
-  }
-  if (!localStorage.getItem('minicms-articles')) {
-    localStorage.setItem('minicms-articles', JSON.stringify(seedArticles));
-  }
-}
