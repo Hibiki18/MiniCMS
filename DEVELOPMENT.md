@@ -1,0 +1,82 @@
+# MiniCMS 开发文档
+
+> 本文档用于追踪开发进度，记录已完成和待完成的任务。随着开发推进持续更新。
+> agent在每一次开发后需更新该文档
+
+---
+
+## 一、项目当前进度
+
+**整体状态**：🟡 第二阶段进行中
+
+| 任务 | 状态 | 备注 |
+|------|------|------|
+| 项目脚手架搭建 | ✅ 已完成 | Vite + React + TS + Tailwind + Router + 依赖 |
+| 类型定义 | ✅ 已完成 | `src/types/index.ts` |
+| 种子数据 | ✅ 已完成 | `src/data/seed.ts`（4分类+6文章） |
+| Zustand Store | ⬜ 待开始 | |
+| Layout + Sidebar | ✅ 已完成 | 含可折叠侧边栏 + NavLink 高亮 |
+| Dashboard 页面 | ⬜ 待开始 | 当前为占位页面 |
+| 文章列表页 | ⬜ 待开始 | 当前为占位页面 |
+| 文章表单页 | ⬜ 待开始 | 当前为占位页面 |
+| 文章预览页 | ⬜ 待开始 | 当前为占位页面 |
+| 分类管理页 | ⬜ 待开始 | 当前为占位页面 |
+| 通用组件 | ⬜ 待开始 | |
+| 整体打磨 | ⬜ 待开始 | |
+
+---
+
+## 二、开发步骤
+
+### 第一阶段：基础设施
+
+- [x] 1.1 初始化 Vite + React + TypeScript 项目
+- [x] 1.2 安装并配置 Tailwind CSS
+- [x] 1.3 安装 React Router、Zustand、TipTap、Lucide React
+- [x] 1.4 定义 `src/types/index.ts` 全部类型
+- [x] 1.5 创建 `src/data/seed.ts` 种子数据
+
+### 第二阶段：状态与布局
+
+- [ ] 2.1 实现 `articleStore`（含 persist + CRUD + 筛选）
+- [ ] 2.2 实现 `categoryStore`（含 persist + CRUD）
+- [x] 2.3 搭建 `Layout` + `Sidebar` 组件
+- [x] 2.4 搭建 `App.tsx` 路由骨架（占位页面）
+- [ ] 2.5 实现 Toast 通用组件
+
+### 第三阶段：文章管理（核心闭环）
+
+- [ ] 3.1 文章列表页：表格 + 搜索 + 筛选 + 分页
+- [ ] 3.2 文章表单页：新建/编辑（含 TipTap 富文本）
+- [ ] 3.3 文章预览页：只读渲染
+- [ ] 3.4 删除功能：ConfirmDialog + 批量删除
+- [ ] 3.5 EmptyState、LoadingSkeleton 通用组件
+
+### 第四阶段：其余页面
+
+- [ ] 4.1 Dashboard 页面：StatCard + 最近文章 + 分类分布
+- [ ] 4.2 分类管理页：表格 + Modal 表单 + 删除
+
+### 第五阶段：收尾
+
+- [ ] 5.1 响应式适配（移动端侧边栏折叠）
+- [ ] 5.2 交互细节打磨（hover、过渡动画、焦点态）
+- [ ] 5.3 种子数据润色（正文内容充实）
+- [x] 5.4 删除 src/index.ts 旧文件
+- [ ] 5.5 整体测试走查，修复 Bug
+
+---
+
+## 三、开发日志
+
+| 日期 | 完成内容 | 备注 |
+|------|----------|------|
+| 2026-06-30 | 第一阶段基础设施全部完成：Vite + React + TS 脚手架搭建、Tailwind CSS 配置、全部依赖安装、类型定义（`src/types/index.ts`）、种子数据（`src/data/seed.ts`）；部分第二阶段：Layout + Sidebar 组件（含可折叠 + NavLink 高亮）、App.tsx 路由骨架（6条路由 + 占位页面） | tsc 零错误，vite build 构建成功 |
+
+---
+
+## 四、遗留问题
+
+无
+
+---
