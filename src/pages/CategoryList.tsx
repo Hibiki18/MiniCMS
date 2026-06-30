@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { Plus, Pencil, Trash2, FolderOpen } from 'lucide-react'
 import { useCategoryStore } from '../stores/categoryStore'
 import { useArticleStore } from '../stores/articleStore'
@@ -7,6 +7,7 @@ import { Category } from '../types'
 import Modal from '../components/common/Modal'
 import ConfirmDialog from '../components/common/ConfirmDialog'
 import EmptyState from '../components/common/EmptyState'
+import LoadingSkeleton from '../components/common/LoadingSkeleton'
 
 const initialFormData = { name: '', description: '' }
 
@@ -22,6 +23,12 @@ export default function CategoryList() {
   const [editingCategory, setEditingCategory] = useState<Category | null>(null)
   const [formData, setFormData] = useState(initialFormData)
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null)
+
+  const [loading, setLoading] = useState(true)
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 300)
+    return () => clearTimeout(timer)
+  }, [])
 
   const articleCountMap = useMemo(() => {
     const map: Record<string, number> = {}
@@ -102,6 +109,11 @@ export default function CategoryList() {
           新建分类
         </button>
       </div>
+
+      {loading ? (
+        <LoadingSkeleton type="table" rows={4} />
+      ) : (
+        <>
 
       {categories.length === 0 ? (
         <EmptyState
@@ -259,6 +271,8 @@ export default function CategoryList() {
         onConfirm={() => handleDelete(deleteTargetId!)}
         onCancel={() => setDeleteTargetId(null)}
       />
+        </>
+      )}
     </div>
   )
 }

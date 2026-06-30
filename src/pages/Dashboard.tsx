@@ -1,9 +1,10 @@
-import { useMemo } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { FileText, CheckCircle2, Edit3, FolderOpen, ArrowUpRight } from 'lucide-react'
 import { useArticleStore } from '../stores/articleStore'
 import { useCategoryStore } from '../stores/categoryStore'
 import StatCard from '../components/common/StatCard'
+import LoadingSkeleton from '../components/common/LoadingSkeleton'
 
 const statusLabels: Record<string, { label: string; className: string }> = {
   published: { label: '已发布', className: 'bg-emerald-100 text-emerald-700' },
@@ -21,6 +22,12 @@ function formatDate(iso: string) {
 export default function Dashboard() {
   const articles = useArticleStore((s) => s.articles)
   const categories = useCategoryStore((s) => s.categories)
+
+  const [loading, setLoading] = useState(true)
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 300)
+    return () => clearTimeout(timer)
+  }, [])
 
   const stats = useMemo(() => {
     const total = articles.length
@@ -54,6 +61,26 @@ export default function Dashboard() {
     <div>
       <h1 className="text-2xl font-bold text-gray-900 mb-6">仪表盘</h1>
 
+      {loading ? (
+        <>
+          <div className="mb-8">
+            <LoadingSkeleton type="card" />
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="lg:col-span-2">
+              <div className="bg-white rounded-xl border border-gray-200 p-6">
+                <LoadingSkeleton type="text" rows={5} />
+              </div>
+            </div>
+            <div>
+              <div className="bg-white rounded-xl border border-gray-200 p-6">
+                <LoadingSkeleton type="text" rows={4} />
+              </div>
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <StatCard
           title="文章总数"
@@ -165,6 +192,8 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
+        </>
+      )}
     </div>
   )
 }

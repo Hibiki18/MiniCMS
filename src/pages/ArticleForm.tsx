@@ -70,26 +70,25 @@ export default function ArticleForm() {
 
   const [formData, setFormData] = useState<ArticleFormData>(initialFormData)
   const [errors, setErrors] = useState<Record<string, string>>({})
-
-  const article = isEdit ? getArticleById(id!) : undefined
+  const [isDirty, setIsDirty] = useState(false)
 
   useEffect(() => {
-    if (isEdit && !article) {
+    if (!id) return
+    const target = getArticleById(id)
+    if (!target) {
       addToast('error', '文章不存在')
       navigate('/articles', { replace: true })
       return
     }
-    if (isEdit && article) {
-      setFormData({
-        title: article.title,
-        categoryId: article.categoryId,
-        summary: article.summary,
-        content: article.content,
-        coverUrl: article.coverUrl,
-        status: article.status,
-      })
-    }
-  }, [id, isEdit, article, addToast, navigate])
+    setFormData({
+      title: target.title,
+      categoryId: target.categoryId,
+      summary: target.summary,
+      content: target.content,
+      coverUrl: target.coverUrl,
+      status: target.status,
+    })
+  }, [id])
 
   const editor = useEditor({
     extensions: [StarterKit, TipTapLink.configure({ openOnClick: false })],
@@ -97,6 +96,7 @@ export default function ArticleForm() {
     onUpdate: ({ editor: ed }) => {
       const html = ed.getHTML()
       setFormData((prev) => ({ ...prev, content: html }))
+      setIsDirty(true)
       if (errors.content && html !== '<p></p>') {
         setErrors((prev) => {
           const next = { ...prev }
@@ -114,10 +114,29 @@ export default function ArticleForm() {
   })
 
   useEffect(() => {
-    if (editor && isEdit && article) {
-      editor.commands.setContent(article.content)
+    if (!editor || !id) return
+    const target = getArticleById(id)
+    if (target) {
+      editor.commands.setContent(target.content)
     }
-  }, [editor, isEdit, article?.id])
+  }, [editor, id])
+
+  useEffect(() => {
+    const handler = (e: BeforeUnloadEvent) => {
+      if (isDirty) {
+        e.preventDefault()
+      }
+    }
+    window.addEventListener('beforeunload', handler)
+    return () => window.removeEventListener('beforeunload', handler)
+  }, [isDirty])
+
+  const handleBack = () => {
+    if (isDirty && !window.confirm('有未保存的更改，确定要离开吗？')) {
+      return
+    }
+    navigate('/articles')
+  }
 
   const validate = (): boolean => {
     const newErrors: Record<string, string> = {}
@@ -156,6 +175,7 @@ export default function ArticleForm() {
       createArticle(newArticle)
       addToast('success', '文章已创建')
     }
+    setIsDirty(false)
     navigate('/articles')
   }
 
@@ -164,6 +184,7 @@ export default function ArticleForm() {
     value: ArticleFormData[K]
   ) => {
     setFormData((prev) => ({ ...prev, [field]: value }))
+    setIsDirty(true)
     if (errors[field]) {
       setErrors((prev) => {
         const next = { ...prev }
@@ -180,7 +201,7 @@ export default function ArticleForm() {
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-4">
           <button
-            onClick={() => navigate('/articles')}
+            onClick={handleBack}
             className="p-2 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
           >
             <ArrowLeft size={20} />

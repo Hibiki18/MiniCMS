@@ -79,11 +79,21 @@
 | 2026-06-30 | 完成 Dashboard 仪表盘页面：StatCard 通用组件（文章总数/已发布/草稿/分类数 4 卡片）、最近发布文章列表（前 5 条，按时间倒序，含分类/状态/日期）、分类分布条形图（纯 CSS 实现，按文章数排序），整体采用网格响应式布局 | tsc 零错误，vite build 构建成功 |
 | 2026-06-30 | 第五阶段收尾全部完成：①响应式适配—Sidebar 移动端改为固定 overlay 抽屉模式（translateX 滑动 + 遮罩层），Layout 添加汉堡菜单按钮，桌面端保持原有折叠模式；②交互打磨—Modal/ConfirmDialog 添加 scale+opacity 进出动画，StatCard 添加 hover 阴影，全局按钮添加 active:scale 按压反馈，Layout 添加页面切换 fade-in 动画，tailwind.config 新增 fade-in/modal-in/overlay-in/shimmer 动画关键帧；③种子数据润色—art-4/5/6/8 正文内容大幅充实，增加 h3 分段和更丰富的列表项；④创建 LoadingSkeleton 通用组件（支持 table/card/text 三种模式+shimmer 动画）；⑤tsc+vite build 零错误通过 | tsc 零错误，vite build 构建成功 |
 | 2026-06-30 | 分页大小从 5 改为 10（`articleStore.ts` pageSize）；新增 4 篇种子文章（art-9 WebAssembly、art-10 AI产品设计、art-11 开源维护者、art-12 科技投融资），总计 12 篇文章覆盖 4 个分类 | tsc 零错误，vite build 构建成功 |
+| 2026-06-30 | 代码质量修复：①LoadingSkeleton 组件集成到 Dashboard/ArticleList/CategoryList（300ms 模拟加载）；②ArticlePreview 副作用从 render 移至 useEffect；③ArticleForm useEffect 依赖从 article 对象改为仅依赖 [id]；④ArticleForm 新增未保存离开警告（isDirty 状态 + beforeunload + 返回按钮 confirm） | tsc 零错误，vite build 构建成功 |
 
 ---
 
 ## 四、遗留问题
 
 - 无（所有计划任务已完成）
+
+## 五、已知问题修复记录
+
+| 日期 | 问题 | 修复 |
+|------|------|------|
+| 2026-06-30 | LoadingSkeleton 组件已定义但零使用 | 集成到 Dashboard（card+text 骨架屏）、ArticleList（table 骨架屏）、CategoryList（table 骨架屏），模拟 300ms 初始加载 |
+| 2026-06-30 | ArticlePreview 副作用在 render 中调用（addToast/navigate 违反 React 规范） | 移至 useEffect 中，依赖 [article, addToast, navigate] |
+| 2026-06-30 | ArticleForm useEffect 依赖 article 对象引用导致不稳定 | 重构为仅依赖 [id]，在 effect 内部调用 getArticleById 获取数据 |
+| 2026-06-30 | ArticleForm 缺少未保存离开警告 | 新增 isDirty 状态跟踪表单变更；addToast 返回按钮改为 handleBack 含 confirm 确认；添加 beforeunload 事件监听 |
 
 ---

@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -21,9 +22,14 @@ export default function ArticlePreview() {
   const article = getArticleById(id!)
   const category = categories.find((c) => c.id === article?.categoryId)
 
+  useEffect(() => {
+    if (!article) {
+      addToast('error', '文章不存在')
+      navigate('/articles', { replace: true })
+    }
+  }, [article, addToast, navigate])
+
   if (!article) {
-    addToast('error', '文章不存在')
-    navigate('/articles', { replace: true })
     return null
   }
 

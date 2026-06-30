@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Search, Plus, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useArticleStore } from '../stores/articleStore'
@@ -6,6 +6,7 @@ import { useCategoryStore } from '../stores/categoryStore'
 import { useToastStore } from '../stores/toastStore'
 import ArticleTable from '../components/article/ArticleTable'
 import ConfirmDialog from '../components/common/ConfirmDialog'
+import LoadingSkeleton from '../components/common/LoadingSkeleton'
 
 export default function ArticleList() {
   const filter = useArticleStore((s) => s.filter)
@@ -20,6 +21,12 @@ export default function ArticleList() {
   const [selectedIds, setSelectedIds] = useState<string[]>([])
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null)
   const [showBatchDelete, setShowBatchDelete] = useState(false)
+
+  const [loading, setLoading] = useState(true)
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 300)
+    return () => clearTimeout(timer)
+  }, [])
 
   const filteredArticles = getFilteredArticles()
 
@@ -70,6 +77,18 @@ export default function ArticleList() {
           新建文章
         </Link>
       </div>
+
+      {loading ? (
+        <>
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <div className="h-9 flex-1 min-w-[200px] max-w-sm rounded-lg bg-gray-200 shimmer-bg" />
+            <div className="h-9 w-28 rounded-lg bg-gray-200 shimmer-bg" />
+            <div className="h-9 w-28 rounded-lg bg-gray-200 shimmer-bg" />
+          </div>
+          <LoadingSkeleton type="table" rows={10} />
+        </>
+      ) : (
+        <>
 
       <div className="flex flex-wrap items-center gap-3 mb-4">
         <div className="relative flex-1 min-w-[200px] max-w-sm">
@@ -189,6 +208,8 @@ export default function ArticleList() {
         onConfirm={handleBatchDelete}
         onCancel={() => setShowBatchDelete(false)}
       />
+        </>
+      )}
     </div>
   )
 }
