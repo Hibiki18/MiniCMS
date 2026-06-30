@@ -18,8 +18,8 @@
 | Layout + Sidebar | ✅ 已完成 | 含可折叠侧边栏 + NavLink 高亮 |
 | Dashboard 页面 | ⬜ 待开始 | 当前为占位页面 |
 | 文章列表页 | ✅ 已完成 | 表格 + 搜索 + 筛选 + 分页 + 批量删除 |
-| 文章表单页 | ⬜ 待开始 | 当前为占位页面 |
-| 文章预览页 | ⬜ 待开始 | 当前为占位页面 |
+| 文章表单页 | ✅ 已完成 | TipTap 富文本编辑器 + 表单校验 + 新建/编辑双模式 |
+| 文章预览页 | ✅ 已完成 | 只读渲染：封面图 + 标题 + 元数据 + 摘要 + 正文 |
 | 分类管理页 | ✅ 已完成 | 表格 + 新建/编辑 Modal + 删除（含关联文章提示） |
 | 通用组件 | 🟡 部分完成 | Toast、ConfirmDialog、EmptyState、Modal 已完成；StatCard 待开始 |
 | 整体打磨 | ⬜ 待开始 | |
@@ -47,8 +47,8 @@
 ### 第三阶段：文章管理（核心闭环）
 
 - [x] 3.1 文章列表页：表格 + 搜索 + 筛选 + 分页
-- [ ] 3.2 文章表单页：新建/编辑（含 TipTap 富文本）
-- [ ] 3.3 文章预览页：只读渲染
+- [x] 3.2 文章表单页：新建/编辑（含 TipTap 富文本）
+- [x] 3.3 文章预览页：只读渲染
 - [x] 3.4 删除功能：ConfirmDialog + 批量删除
 - [x] 3.5 EmptyState、LoadingSkeleton 通用组件（EmptyState 已完成，LoadingSkeleton 待开始）
 
@@ -74,6 +74,8 @@
 | 2026-06-30 | 第一阶段基础设施全部完成：Vite + React + TS 脚手架搭建、Tailwind CSS 配置、全部依赖安装、类型定义（`src/types/index.ts`）、种子数据（`src/data/seed.ts`）；部分第二阶段：Layout + Sidebar 组件（含可折叠 + NavLink 高亮）、App.tsx 路由骨架（6条路由 + 占位页面） | tsc 零错误，vite build 构建成功 |
 | 2026-06-30 | 创建三个 Zustand Store（articleStore/categoryStore/toastStore 含 persist）；实现 Toast 通知组件（3秒自动消失）；实现 ConfirmDialog 删除确认组件；实现 EmptyState 空状态组件；实现 ArticleTable 文章表格组件（复选框/状态标签/操作按钮）；完成 ArticleList 文章列表页（搜索+状态筛选+分类筛选+分页+批量删除+单个删除）；App.tsx 集成 Toast 容器 | tsc 零错误，vite build 构建成功 |
 | 2026-06-30 | 创建 Modal 通用组件（ESC 关闭、背景遮罩、body 滚动锁定）；完成 CategoryList 分类管理页（表格展示：名称/描述/关联文章数/创建时间/操作；新建/编辑 Modal 表单含名称必填校验；删除 ConfirmDialog 含关联文章数警告；空状态 EmptyState；Toast 操作反馈） | tsc 零错误，vite build 构建成功 |
+| 2026-06-30 | 完成 ArticleForm 文章表单页：TipTap 富文本编辑器集成（工具栏：加粗/斜体/H2/H3/引用/无序列表/有序列表/链接）；左右双栏布局（主内容区 + 侧边元数据）；新建/编辑双模式（通过 /articles/new 和 /articles/:id 路由区分）；表单校验（标题/分类/正文必填）；封面图 URL 预览；保存后跳转回文章列表 | tsc 零错误，vite build 构建成功 |
+| 2026-06-30 | 完成 ArticlePreview 文章预览页：封面大图展示、标题渲染、分类/状态标签/创建时间等元数据展示、摘要引文区、正文富文本渲染（prose 排版 + dangerouslySetInnerHTML）、文章不存在时自动跳转列表页、编辑文章快捷入口 | tsc 零错误，vite build 构建成功 |
 
 ---
 
