@@ -20,8 +20,8 @@
 | 文章列表页 | ✅ 已完成 | 表格 + 搜索 + 筛选 + 分页 + 批量删除 |
 | 文章表单页 | ⬜ 待开始 | 当前为占位页面 |
 | 文章预览页 | ⬜ 待开始 | 当前为占位页面 |
-| 分类管理页 | ⬜ 待开始 | 当前为占位页面 |
-| 通用组件 | 🟡 部分完成 | Toast、ConfirmDialog、EmptyState 已完成；Modal、StatCard 待开始 |
+| 分类管理页 | ✅ 已完成 | 表格 + 新建/编辑 Modal + 删除（含关联文章提示） |
+| 通用组件 | 🟡 部分完成 | Toast、ConfirmDialog、EmptyState、Modal 已完成；StatCard 待开始 |
 | 整体打磨 | ⬜ 待开始 | |
 
 ---
@@ -55,7 +55,7 @@
 ### 第四阶段：其余页面
 
 - [ ] 4.1 Dashboard 页面：StatCard + 最近文章 + 分类分布
-- [ ] 4.2 分类管理页：表格 + Modal 表单 + 删除
+- [x] 4.2 分类管理页：表格 + Modal 表单 + 删除
 
 ### 第五阶段：收尾
 
@@ -73,7 +73,7 @@
 |------|----------|------|
 | 2026-06-30 | 第一阶段基础设施全部完成：Vite + React + TS 脚手架搭建、Tailwind CSS 配置、全部依赖安装、类型定义（`src/types/index.ts`）、种子数据（`src/data/seed.ts`）；部分第二阶段：Layout + Sidebar 组件（含可折叠 + NavLink 高亮）、App.tsx 路由骨架（6条路由 + 占位页面） | tsc 零错误，vite build 构建成功 |
 | 2026-06-30 | 创建三个 Zustand Store（articleStore/categoryStore/toastStore 含 persist）；实现 Toast 通知组件（3秒自动消失）；实现 ConfirmDialog 删除确认组件；实现 EmptyState 空状态组件；实现 ArticleTable 文章表格组件（复选框/状态标签/操作按钮）；完成 ArticleList 文章列表页（搜索+状态筛选+分类筛选+分页+批量删除+单个删除）；App.tsx 集成 Toast 容器 | tsc 零错误，vite build 构建成功 |
-| 2026-06-30 | 种子数据扩充至 8 篇（覆盖全部 4 个分类，5已发布+3草稿）；修复 localStorage 与 Zustand persist 初始化竞态 Bug（种子数据被 persist 空数组覆盖导致列表为空），改为 store 初始值直接使用 seed data | tsc 零错误，vite build 构建成功 |
+| 2026-06-30 | 创建 Modal 通用组件（ESC 关闭、背景遮罩、body 滚动锁定）；完成 CategoryList 分类管理页（表格展示：名称/描述/关联文章数/创建时间/操作；新建/编辑 Modal 表单含名称必填校验；删除 ConfirmDialog 含关联文章数警告；空状态 EmptyState；Toast 操作反馈） | tsc 零错误，vite build 构建成功 |
 
 ---
 
