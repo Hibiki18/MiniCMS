@@ -80,6 +80,7 @@
 | 2026-06-30 | 第五阶段收尾全部完成：①响应式适配—Sidebar 移动端改为固定 overlay 抽屉模式（translateX 滑动 + 遮罩层），Layout 添加汉堡菜单按钮，桌面端保持原有折叠模式；②交互打磨—Modal/ConfirmDialog 添加 scale+opacity 进出动画，StatCard 添加 hover 阴影，全局按钮添加 active:scale 按压反馈，Layout 添加页面切换 fade-in 动画，tailwind.config 新增 fade-in/modal-in/overlay-in/shimmer 动画关键帧；③种子数据润色—art-4/5/6/8 正文内容大幅充实，增加 h3 分段和更丰富的列表项；④创建 LoadingSkeleton 通用组件（支持 table/card/text 三种模式+shimmer 动画）；⑤tsc+vite build 零错误通过 | tsc 零错误，vite build 构建成功 |
 | 2026-06-30 | 分页大小从 5 改为 10（`articleStore.ts` pageSize）；新增 4 篇种子文章（art-9 WebAssembly、art-10 AI产品设计、art-11 开源维护者、art-12 科技投融资），总计 12 篇文章覆盖 4 个分类 | tsc 零错误，vite build 构建成功 |
 | 2026-06-30 | 代码质量修复：①LoadingSkeleton 组件集成到 Dashboard/ArticleList/CategoryList（300ms 模拟加载）；②ArticlePreview 副作用从 render 移至 useEffect；③ArticleForm useEffect 依赖从 article 对象改为仅依赖 [id]；④ArticleForm 新增未保存离开警告（isDirty 状态 + beforeunload + 返回按钮 confirm） | tsc 零错误，vite build 构建成功 |
+| 2026-07-01 | 修复部署后页面空白问题：vite.config.ts 设置 `base: "/MiniCMS/"` 但 BrowserRouter 缺少 basename，导致路由无法匹配任何路径（本地 dev 和 GitHub Pages 均受影响）。修复方案：①BrowserRouter 添加 `basename={import.meta.env.BASE_URL}`；②新增 `src/vite-env.d.ts` 提供 Vite 类型声明 | tsc 零错误，vite build 构建成功 |
 
 ---
 
@@ -95,5 +96,6 @@
 | 2026-06-30 | ArticlePreview 副作用在 render 中调用（addToast/navigate 违反 React 规范） | 移至 useEffect 中，依赖 [article, addToast, navigate] |
 | 2026-06-30 | ArticleForm useEffect 依赖 article 对象引用导致不稳定 | 重构为仅依赖 [id]，在 effect 内部调用 getArticleById 获取数据 |
 | 2026-06-30 | ArticleForm 缺少未保存离开警告 | 新增 isDirty 状态跟踪表单变更；addToast 返回按钮改为 handleBack 含 confirm 确认；添加 beforeunload 事件监听 |
+| 2026-07-01 | 本地和 GitHub Pages 均页面空白，控制台无报错 | vite.config.ts 设置 `base: "/MiniCMS/"` 但 BrowserRouter 缺少 basename，路由无法匹配。BrowserRouter 添加 `basename={import.meta.env.BASE_URL}`，并新增 `src/vite-env.d.ts` |
 
 ---
